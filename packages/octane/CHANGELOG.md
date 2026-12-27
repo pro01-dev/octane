@@ -1,5 +1,69 @@
 # octane
 
+## 0.46.0
+
+### Minor Changes
+
+- ad34df0: `compiler.strongImports` now also reports in editors, `tsrx-tsc`, and TypeScript 7 with
+  `@tsrx/content-mapper`. When `octane.config.ts` sets `strongImports: true`, they check
+  imported calls in `.tsrx` files and apply `strong: true`, including its JSX types, to
+  modules without a `"use strong"` directive. Write both settings as literal values. Other
+  projects see no change.
+
+### Patch Changes
+
+- 232dc0f: `octane analyze` lists the calls that reach the same line of another module under that line, instead of repeating the error for each call. With `compiler.strongImports`, those diagnostics also carry a `cause` with the line they reach.
+- 586d5ba: Write boolean `value` props as "true" and "false" on standard elements so forms submit the supplied value instead of the option label.
+- 0681425: Keep newer rows in a page returned with a delayed write, even after the list that loaded them leaves the cache.
+- c1ebc6e: Keep a row from the page of a later write when an earlier write replies last.
+- a93c5cb: Date bundled read values at write confirmation so slower schema validation cannot replace a newer server-rendered snapshot in another replica.
+- 83ecc35: Request a fresh result after `receive()` or an undated feed event invalidates a
+  tag, rather than accepting a reply to a request that started before the change.
+- 2ae2d7a: Keep a list's full feed update when a tab joins an older page request that returns the same rows.
+- 291d910: Keep the latest queued feed value stale when consecutive refreshes fail.
+- 8640732: Recheck a value being published when a tag for an entity it first selects is
+  invalidated during validation, rather than showing it as fresh.
+- 7d78868: Wake a read suspended on its first value when a replacement request supplies a
+  usable value, rather than waiting for the superseded request to settle.
+- c8b4810: Keep controlled-input code out of bundles that spread props or create elements without form controls.
+- 236ad45: Clear `call.signal.onabort` when an explicitly fenced in-process read or write
+  and its nested reads settle so a later cancellation does not run the callback.
+  Listeners registered with `addEventListener` still need explicit cleanup.
+- 02db097: Release WebSocket and pub/sub feed abort listeners when their iterators end,
+  including when connection setup fails. Skip connections whose signal is already
+  aborted.
+- 4e34943: Keep a feed's edit or removal in a list when the reload it causes fails.
+- 2ae2d7a: Keep the feed value shown after a failed refresh when a tab joins an older page request.
+- 25c5da7: Keep list and count snapshots consistent when a feed changes both and invalidates the list in the same update.
+- 56c0026: Keep a refresh running when the read's entity selector throws on a full feed update.
+- 79053a0: Keep unopened server snapshots from restoring records that a newer read, write or feed has changed or removed in `octane/data`.
+- bec6f7a: Keep a locally received row edit or removal when an older read from another tab shares the same wall-clock millisecond. Reads from a later millisecond can still replace it.
+- 1d01e99: Keep an older page reply from restoring rows that a newer overlapping window omitted in `octane/data`.
+- f52bb1c: Recheck a list when a feed replaces it with a value received before a newer edit to one of its records, instead of undoing that edit and showing the list as fresh.
+- c868379: Keep user edits when an uncontrolled input or textarea receives its first `defaultValue` after mount. Reset still uses the new default.
+- c9d29ba: Keep newer published rows and prefetched lists when a delayed peer write settles.
+  Stop showing a confirmed draft when a newer list refresh omitted it.
+- c1ebc6e: Views keep missing relations empty when another view holds an older record
+  or receives one with an earlier write. Later updates still reach both views.
+- a7396f6: Keep feed updates to related records when a refused edit restores a hidden row or its previous relation.
+- 724ad10: Preserve newer rows in a retained page when a feed edits another row and an older write settles after list eviction.
+- 4b5b260: Show a newer value from another tab when this tab's own reload fails.
+- 3fdc1eb: Prevent authored bindings from intercepting generated custom-hook calls and host ref attachment, replacement or cleanup. Keep first-intersection delivery bound to the hook's own committed event.
+- c9d29ba: Recheck the page instead of treating an earlier rename as fresh when two tabs get their write replies in reverse order.
+- 0f3393c: Retry a cancelled live read when a subscriber returns after a concurrent restore. Keep showing the saved value until the live reply arrives.
+- 15a4552: Recheck a value from `publish()` when a feed changed one of its records in the same clock tick, instead of showing the older record as current.
+- 6093526: Keep a confirmed list stale and reload it when a feed removal cannot be
+  validated against the read's custom output schema.
+- 8ca2541: Apply select values and defaults after `multiple` so prop order does not change the selection or reset user edits.
+- 5c8923f: When a write or feed event interrupts the first load of a plain read in several tabs, the tabs can now share one replacement request started after the change.
+- 36d401c: When a write invalidates a plain read during an explicit refresh, tabs can now share the replacement request started after the write. A later refresh still requests a new value.
+- 871648d: Keep a shared feed connected when two subscriptions use the same callback and only one unsubscribes.
+- 104b177: Import `accountGrant` from `octane/data` to read `call[accountGrant]` in an
+  inline handler without importing the server runtime. The existing
+  `octane/data/server` export still provides the same symbol.
+- 8527270: `compiler.strongImports` now checks state updaters inside an imported hook's effects, such as `setWidth(() => window.innerWidth)`. An impure updater or reducer in an imported hook is reported as `OCTANE_STRONG_IMPURE_UPDATER`, as it is in one file, instead of as an impure call during render.
+- cee84c1: With `strongImports`, an error inside a function you pass to an import now names that import and says when it runs the function, such as during effect setup.
+
 ## 0.45.0
 
 ### Minor Changes

@@ -1,5 +1,51 @@
 # @octanejs/hot-toast
 
+## 0.0.31
+
+### Patch Changes
+
+- Updated dependencies [232dc0f]
+- Updated dependencies [586d5ba]
+- Updated dependencies [0681425]
+- Updated dependencies [c1ebc6e]
+- Updated dependencies [a93c5cb]
+- Updated dependencies [83ecc35]
+- Updated dependencies [2ae2d7a]
+- Updated dependencies [291d910]
+- Updated dependencies [8640732]
+- Updated dependencies [7d78868]
+- Updated dependencies [c8b4810]
+- Updated dependencies [236ad45]
+- Updated dependencies [02db097]
+- Updated dependencies [4e34943]
+- Updated dependencies [2ae2d7a]
+- Updated dependencies [25c5da7]
+- Updated dependencies [56c0026]
+- Updated dependencies [79053a0]
+- Updated dependencies [bec6f7a]
+- Updated dependencies [1d01e99]
+- Updated dependencies [f52bb1c]
+- Updated dependencies [c868379]
+- Updated dependencies [c9d29ba]
+- Updated dependencies [c1ebc6e]
+- Updated dependencies [a7396f6]
+- Updated dependencies [724ad10]
+- Updated dependencies [4b5b260]
+- Updated dependencies [3fdc1eb]
+- Updated dependencies [c9d29ba]
+- Updated dependencies [0f3393c]
+- Updated dependencies [15a4552]
+- Updated dependencies [6093526]
+- Updated dependencies [8ca2541]
+- Updated dependencies [5c8923f]
+- Updated dependencies [36d401c]
+- Updated dependencies [871648d]
+- Updated dependencies [104b177]
+- Updated dependencies [ad34df0]
+- Updated dependencies [8527270]
+- Updated dependencies [cee84c1]
+  - octane@0.46.0
+
 ## 0.0.30
 
 ### Patch Changes
